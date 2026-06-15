@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NodoUX · Despliegue en producción</title>
+    <meta name="description" content="Landing page de ejemplo desplegada en GitHub Pages — clase de Redes y UX." />
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ====== FONDO DE RED ANIMADO ====== -->
+    <canvas id="red-canvas" aria-hidden="true"></canvas>
+
+    <!-- ====== BARRA SUPERIOR ====== -->
+    <header class="barra">
+        <div class="marca">
+            <span class="punto-online"></span>
+            <span class="marca-texto">Nodo<strong>UX</strong></span>
+        </div>
+        <nav class="nav">
+            <a href="#estado">Estado</a>
+            <a href="#arquitectura">Arquitectura</a>
+            <a href="#pasos">Despliegue</a>
+        </nav>
+        <span class="badge-online" id="badge-online">● EN LÍNEA</span>
+    </header>
+
+    <!-- ====== HERO ====== -->
+    <main>
+        <section class="hero">
+            <p class="eyebrow">Despliegue a producción · GitHub Pages</p>
+            <h1 class="titulo">
+                Tu proyecto<br />
+                <span class="acento">ya viaja por la WAN.</span>
+            </h1>
+            <p class="subtitulo">
+                Dejó de estar atrapado en <code>127.0.0.1</code>. Ahora cualquier nodo del
+                planeta puede hacer ping a tu página y verla renderizada en vivo.
+            </p>
+
+            <!-- Barra de URL pública simulada -->
+            <div class="barra-url">
+                <span class="candado">🔒</span>
+                <span class="url-texto">https://<span id="usuario">tu-usuario</span>.github.io/solucion-ux-redes</span>
+                <button class="btn-copiar" id="btn-copiar" type="button">Copiar</button>
+            </div>
+
+            <div class="metricas">
+                <div class="metrica">
+                    <span class="metrica-num" data-objetivo="200">0</span>
+                    <span class="metrica-label">HTTP · OK</span>
+                </div>
+                <div class="metrica">
+                    <span class="metrica-num" data-objetivo="42">0</span>
+                    <span class="metrica-label">ms de latencia</span>
+                </div>
+                <div class="metrica">
+                    <span class="metrica-num" data-objetivo="100">0</span>
+                    <span class="metrica-label">% disponible</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== CONSOLA DE ESTADO ====== -->
+        <section class="seccion" id="estado">
+            <h2 class="seccion-titulo">Registro de despliegue</h2>
+            <p class="seccion-bajada">Lo que ocurrió cuando activaste el servidor web.</p>
+
+            <div class="consola">
+                <div class="consola-barra">
+                    <span class="circulo rojo"></span>
+                    <span class="circulo amarillo"></span>
+                    <span class="circulo verde"></span>
+                    <span class="consola-titulo">deploy@github-pages</span>
+                </div>
+                <pre class="consola-cuerpo" id="consola-cuerpo"></pre>
+            </div>
+        </section>
+
+        <!-- ====== ARQUITECTURA ====== -->
+        <section class="seccion" id="arquitectura">
+            <h2 class="seccion-titulo">Cómo se enruta tu tráfico</h2>
+            <p class="seccion-bajada">Tres piezas trabajando juntas para servir tu página.</p>
+
+            <div class="tarjetas">
+                <article class="tarjeta">
+                    <div class="tarjeta-icono">📦</div>
+                    <h3>Repositorio</h3>
+                    <p>Tu "Storage" en la nube. Guarda y versiona el HTML, el CSS y las imágenes de forma segura y
+                        accesible.</p>
+                </article>
+                <article class="tarjeta">
+                    <div class="tarjeta-icono">⚙️</div>
+                    <h3>GitHub Pages</h3>
+                    <p>Instancia un servidor web que toma tus archivos y los sirve renderizados, no como texto plano.
+                    </p>
+                </article>
+                <article class="tarjeta">
+                    <div class="tarjeta-icono">🌐</div>
+                    <h3>DNS público</h3>
+                    <p>Propaga las tablas de enrutamiento y te asigna un subdominio para que la WAN te encuentre.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ====== PASOS ====== -->
+        <section class="seccion" id="pasos">
+            <h2 class="seccion-titulo">Secuencia de despliegue</h2>
+            <p class="seccion-bajada">El protocolo que seguiste, paso a paso.</p>
+
+            <ol class="pasos">
+                <li><span class="paso-num">01</span>
+                    <div><strong>Conexión al host</strong>
+                        <p>Inicia sesión en github.com.</p>
+                    </div>
+                </li>
+                <li><span class="paso-num">02</span>
+                    <div><strong>Crea el repositorio</strong>
+                        <p>Nuevo repo público, sin espacios en el nombre.</p>
+                    </div>
+                </li>
+                <li><span class="paso-num">03</span>
+                    <div><strong>Sube los archivos</strong>
+                        <p>index.html, style.css y la carpeta de imágenes.</p>
+                    </div>
+                </li>
+                <li><span class="paso-num">04</span>
+                    <div><strong>Haz commit</strong>
+                        <p>Guarda los paquetes en el servidor.</p>
+                    </div>
+                </li>
+                <li><span class="paso-num">05</span>
+                    <div><strong>Activa Pages</strong>
+                        <p>Settings → Pages → Branch: main → Save.</p>
+                    </div>
+                </li>
+                <li><span class="paso-num">06</span>
+                    <div><strong>Espera la propagación</strong>
+                        <p>1 a 3 minutos y tu URL aparece en verde.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <!-- ====== PIE ====== -->
+    <footer class="pie">
+        <p>Hecho para la clase de <strong>Redes &amp; UX</strong> · Desplegado en GitHub Pages</p>
+        <p class="pie-fina">© <span id="anio"></span> · NodoUX</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
